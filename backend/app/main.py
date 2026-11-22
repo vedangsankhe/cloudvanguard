@@ -1,9 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import resources, app
-
-app.include_router(resources.router)
+from app.api import resources
 
 app = FastAPI(title="CloudVanguard API", version="0.1.0")
 
@@ -14,6 +12,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(resources.router)
 
 
 @app.get("/api/v1/health")
