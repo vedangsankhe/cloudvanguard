@@ -1,1 +1,30 @@
-<p>resource-list works!</p>
+<h2>Resources</h2>
+
+@if (resources(); as list) {
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Type</th>
+        <th>Region</th>
+        <th>Cost/mo</th>
+        <th>CPU %</th>
+        <th>Idle days</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (r of list; track r.id) {
+        <tr>
+          <td>{{ r.resource_id }}</td>
+          <td>{{ r.resource_type }}</td>
+          <td>{{ r.region }}</td>
+          <td>{{ r.monthly_cost_usd | currency }}</td>
+          <td>{{ r.cpu_utilization }}</td>
+          <td>{{ r.idle_days }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+} @else {
+  <p>Loading...</p>
+}
