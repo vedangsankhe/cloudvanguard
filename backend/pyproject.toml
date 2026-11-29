@@ -13,4 +13,5 @@ dependencies = [
     "pydantic-settings>=2.15.0",
     "sqlalchemy>=2.1.8",
 ]
-
+[tool.pytest.ini_options]
+pythonpath = ["."]
