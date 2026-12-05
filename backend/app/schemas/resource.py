@@ -13,3 +13,9 @@ class ResourceOut(BaseModel):
     cpu_utilization: float
     idle_days: int
     status: str
+
+class ResourceAnalysis(ResourceOut):
+    is_wasteful: bool
+    severity: str
+    reasons: list[str]
+    estimated_monthly_saving: float
