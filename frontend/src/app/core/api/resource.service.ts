@@ -10,4 +10,8 @@ export class ResourceService {
   getResources() {
     return this.http.get<Resource[]>(`${environment.apiUrl}/api/v1/resources`);
   }
+
+  getResource(id: number) {
+  return this.http.get<Resource>(`${environment.apiUrl}/api/v1/resources/${id}`);
+}
 }

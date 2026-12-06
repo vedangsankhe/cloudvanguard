@@ -1,3 +1,5 @@
+export type Severity = 'NONE' | 'LOW' | 'MEDIUM' | 'HIGH';
+
 export interface Resource {
   id: number;
   resource_id: string;
@@ -8,4 +10,8 @@ export interface Resource {
   cpu_utilization: number;
   idle_days: number;
   status: string;
+  is_wasteful: boolean;
+  severity: Severity;
+  reasons: string[];
+  estimated_monthly_saving: number;
 }
