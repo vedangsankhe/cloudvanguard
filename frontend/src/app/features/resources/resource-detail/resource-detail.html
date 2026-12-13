@@ -1,0 +1,28 @@
+<a routerLink="/resources">← Back to resources</a>
+
+@if (resource(); as r) {
+  <h2>{{ r.name }} <app-severity-badge [severity]="r.severity" /></h2>
+
+  <dl>
+    <dt>Resource ID</dt><dd>{{ r.resource_id }}</dd>
+    <dt>Type</dt><dd>{{ r.resource_type }}</dd>
+    <dt>Region</dt><dd>{{ r.region }}</dd>
+    <dt>Monthly cost</dt><dd>{{ r.monthly_cost_usd | currency }}</dd>
+    <dt>CPU utilization</dt><dd>{{ r.cpu_utilization }}%</dd>
+    <dt>Idle days</dt><dd>{{ r.idle_days }}</dd>
+  </dl>
+
+  @if (r.is_wasteful) {
+    <h3>Why it's flagged</h3>
+    <ul>
+      @for (reason of r.reasons; track reason) {
+        <li>{{ reason }}</li>
+      }
+    </ul>
+    <p>Estimated saving: <strong>{{ r.estimated_monthly_saving | currency }}</strong> / month</p>
+  } @else {
+    <p>No issues found for this resource.</p>
+  }
+} @else {
+  <p>Loading...</p>
+}
