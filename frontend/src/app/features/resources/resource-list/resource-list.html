@@ -1,8 +1,16 @@
 <h2>Resources</h2>
 
 @if (resources(); as list) {
+
+  <section class="summary">
+    <div><span>Total monthly cost</span><strong>{{ totalCost() | currency }}</strong></div>
+    <div><span>Potential savings</span><strong>{{ potentialSavings() | currency }}</strong></div>
+    <div><span>Wasteful resources</span><strong>{{ wastefulCount() }}</strong></div>
+  </section>
+
   <table>
     <thead>
+      <th>Severity</th><th>Est. saving</th><th></th>
       <tr>
         <th>ID</th>
         <th>Type</th>
