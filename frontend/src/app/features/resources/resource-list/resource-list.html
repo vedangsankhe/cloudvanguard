@@ -23,6 +23,9 @@
     <tbody>
       @for (r of list; track r.id) {
         <tr>
+          <td><app-severity-badge [severity]="r.severity" /></td>
+          <td>{{ r.estimated_monthly_saving | currency }}</td>
+          <td><a [routerLink]="['/resources', r.id]">View</a></td>
           <td>{{ r.resource_id }}</td>
           <td>{{ r.resource_type }}</td>
           <td>{{ r.region }}</td>
