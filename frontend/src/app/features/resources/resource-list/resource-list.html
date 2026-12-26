@@ -1,16 +1,14 @@
 <h2>Resources</h2>
 
+<section class="summary">
+  <div><span>Total monthly cost</span><strong>{{ totalCost() | currency }}</strong></div>
+  <div><span>Potential savings</span><strong>{{ potentialSavings() | currency }}</strong></div>
+  <div><span>Wasteful resources</span><strong>{{ wastefulCount() }}</strong></div>
+</section>
+
 @if (resources(); as list) {
-
-  <section class="summary">
-    <div><span>Total monthly cost</span><strong>{{ totalCost() | currency }}</strong></div>
-    <div><span>Potential savings</span><strong>{{ potentialSavings() | currency }}</strong></div>
-    <div><span>Wasteful resources</span><strong>{{ wastefulCount() }}</strong></div>
-  </section>
-
   <table>
     <thead>
-      <th>Severity</th><th>Est. saving</th><th></th>
       <tr>
         <th>ID</th>
         <th>Type</th>
@@ -18,20 +16,23 @@
         <th>Cost/mo</th>
         <th>CPU %</th>
         <th>Idle days</th>
+        <th>Severity</th>
+        <th>Est. saving</th>
+        <th></th>
       </tr>
     </thead>
     <tbody>
       @for (r of list; track r.id) {
         <tr>
-          <td><app-severity-badge [severity]="r.severity" /></td>
-          <td>{{ r.estimated_monthly_saving | currency }}</td>
-          <td><a [routerLink]="['/resources', r.id]">View</a></td>
           <td>{{ r.resource_id }}</td>
           <td>{{ r.resource_type }}</td>
           <td>{{ r.region }}</td>
           <td>{{ r.monthly_cost_usd | currency }}</td>
           <td>{{ r.cpu_utilization }}</td>
           <td>{{ r.idle_days }}</td>
+          <td><app-severity-badge [severity]="r.severity" /></td>
+          <td>{{ r.estimated_monthly_saving | currency }}</td>
+          <td><a [routerLink]="['/resources', r.id]">View</a></td>
         </tr>
       }
     </tbody>
