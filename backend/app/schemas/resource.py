@@ -1,4 +1,11 @@
 from pydantic import BaseModel, ConfigDict
+from typing import Literal
+from pydantic import Field
+
+class AdviceOut(BaseModel):
+    recommendation: Literal["STOP", "DOWNSIZE", "REVIEW", "KEEP"]
+    explanation: str = Field(min_length=10, max_length=600)
+    confidence: Literal["LOW", "MEDIUM", "HIGH"]
 
 
 class ResourceOut(BaseModel):
